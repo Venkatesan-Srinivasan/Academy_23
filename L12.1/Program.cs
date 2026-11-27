@@ -11,6 +11,7 @@ class Program {
       int currentLine = 0;
       var dc = new DisplayConsole ();
       string secretWord = GetSecretWord ();
+      Console.WriteLine (secretWord);
       dc.DisplayBoard (keys, keys.Length / 2, currentLine, lst, secretWord);
       for (; ; ) {
          if (lst.Count == 6) {
@@ -41,13 +42,19 @@ class Program {
             if (WordPresence (dc.TrimmedStrings (keys)) && !lst.Contains (keys)) {
                lst.Add (keys);
                currentLine++;
-               Console.Clear ();
-               dc.DisplayBoard ("◌ · · · ·", keys.Length / 2, currentLine, lst, secretWord); //next line
+               //C
+               //dc.DisplayBoard (keys, keys.Length / 2, currentLine, lst, secretWord); //next line
                if (dc.TrimmedStrings (keys) == secretWord) {
+                  keys = "";
+                  Console.Clear ();
+                  dc.DisplayBoard (keys, keys.Length / 2, currentLine, lst, secretWord); //next line
                   dc.PrintStatus ("You win!");
                   return;
                }
                keys = "";
+               Console.Clear ();
+               dc.DisplayBoard (keys, keys.Length / 2, currentLine, lst, secretWord);
+
             } else {
                Console.Clear ();
                dc.DisplayBoard (keys, keys.Length / 2, currentLine, lst, secretWord); // current line is not valid
