@@ -3,15 +3,23 @@
 class Program {
    static void Main (string[] args) {
       Console.WriteLine ("Hello, World!");
-      Node<int> root = new (12);
-      root.Left = new (5);
-      root.Right = new (35);
-      root.Left.Left = new (3);
-      root.Left.Right = new (17);
-      root.Visit (Print);
+      //Node<int> root = new (12);
+      Tree<int> tree = new ();
+      /*[1] 
+   var root = tree.Root = new (12);
+   root.Left = new (5);
+   root.Right = new (35);
+   root.Left.Left = new (3);
+   root.Left.Right = new (17);
+   [1] */
+      //root.Visit (Print, 0); // root is at level 0
+      tree.Add (12);
+      tree.Add (5);
+      tree.Add (17);
+      tree.Visit (Print);
    }
 
-   static void Print (int n) => Console.WriteLine (n);
+   static void Print (int n, int level) => Console.WriteLine (new string (' ', level * 3) + n);
 }
 /*
  * Syntax an dsemantic tree:
