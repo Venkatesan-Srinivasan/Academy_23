@@ -6,7 +6,7 @@ class Program {
       var r = new Random ();
       Tree<int> tree = new ();
       for(int i=0;i<20;i++)
-         tree.Add (r.Next(100));
+         tree.AddSH (r.Next(100));
       tree.Visit (Print);
    }
 
