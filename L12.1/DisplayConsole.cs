@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace L12._1;
+namespace Wordle;
 
-class DisplayConsole {
+public class DisplayConsole {
    public void DisplayBoard (string ck, int chCount, int currentLine, List<string> lst, string secretWord) {
       for (int i = 0, count = 5; i < 6; i++) {
          string circle = "◌ ", dot = "· ", print = "";
@@ -36,7 +36,7 @@ class DisplayConsole {
       Console.WriteLine ();
       PrintCentered ("───────────────────────────\n");
    }
-   string PrintSymbols (string str, int count) {
+   public string PrintSymbols (string str, int count) {
       string strOut = "";
       for (int i = 0; i < count; i++) strOut += str;
       return strOut;
@@ -47,7 +47,7 @@ class DisplayConsole {
       Console.SetCursorPosition (left, Console.CursorTop);
       Console.WriteLine (text);
    }
-   void Validation (string guess, string secret) {
+   public void Validation (string guess, string secret) {
       int left = (Console.WindowWidth - guess.Length * 2) / 2;
       Console.SetCursorPosition (left, Console.CursorTop);
 
@@ -79,7 +79,7 @@ class DisplayConsole {
       }
       Console.WriteLine ();
    }
-   void WriteColored (char ch, ConsoleColor color) {
+   public void WriteColored (char ch, ConsoleColor color) {
       Console.ResetColor ();
       Console.ForegroundColor = color;
       Console.Write (ch + " ");
