@@ -2,11 +2,21 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>L14._2.Tests</RootNamespace>
+    <RootNamespace>L14.2.Tests</RootNamespace>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Data\dict-5.txt" />
+    <None Remove="Data\puzzle-5.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Data\dict-5.txt" />
+    <EmbeddedResource Include="Data\puzzle-5.txt" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="4.0.2" />

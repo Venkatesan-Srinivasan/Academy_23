@@ -16,3 +16,5 @@
 *.vcxproj.user
 *.csproj.user
 **/launchSettings.json
+**/TestResults/
+**/testEnvironments.json
