@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace L12._1;
+namespace Wordle;
 
-class DisplayConsole {
+public class DisplayConsole {
    public void DisplayBoard (string ck, int chCount, int currentLine, List<string> lst, string secretWord) {
       for (int i = 0, count = 5; i < 6; i++) {
          string circle = "◌ ", dot = "· ", print = "";
@@ -36,7 +36,7 @@ class DisplayConsole {
       Console.WriteLine ();
       PrintCentered ("───────────────────────────\n");
    }
-   string PrintSymbols (string str, int count) {
+   public string PrintSymbols (string str, int count) {
       string strOut = "";
       for (int i = 0; i < count; i++) strOut += str;
       return strOut;
@@ -47,23 +47,39 @@ class DisplayConsole {
       Console.SetCursorPosition (left, Console.CursorTop);
       Console.WriteLine (text);
    }
-   void Validation (string guess, string secret) {
+   public void Validation (string guess, string secret) {
       int left = (Console.WindowWidth - guess.Length * 2) / 2;
       Console.SetCursorPosition (left, Console.CursorTop);
+
+      var colors = new ConsoleColor[guess.Length];
+      var remaining = new Dictionary<char, int> ();
+
+      // Pass 1: greens, and count the unmatched secret letters
       for (int i = 0; i < guess.Length; i++) {
-         char c = guess[i];
-         var color = c == secret[i] ? ConsoleColor.Green
-                        : secret.Count (x => x == c) > guess.Where ((g, j) => g == c && (secret[j] == c || j < i)).Count () ? ConsoleColor.Blue
-                        : ConsoleColor.DarkGray;
-         WriteColored (guess[i], color);
-         if (color == ConsoleColor.Green || !keyPad.TryGetValue (guess[i], out ConsoleColor value)
-             || (color == ConsoleColor.Blue && value != ConsoleColor.Green))
-            keyPad[guess[i]] = color;
+         if (guess[i] == secret[i]) colors[i] = ConsoleColor.Green;
+         else remaining[secret[i]] = remaining.GetValueOrDefault (secret[i]) + 1;
+      }
+
+      // Pass 2: blues and grays, consuming from the remaining pool
+      for (int i = 0; i < guess.Length; i++) {
+         if (colors[i] == ConsoleColor.Green) continue;
+         if (remaining.GetValueOrDefault (guess[i]) > 0) {
+            colors[i] = ConsoleColor.Blue;
+            remaining[guess[i]]--;
+         } else colors[i] = ConsoleColor.DarkGray;
+      }
+
+      // Output + keypad update
+      for (int i = 0; i < guess.Length; i++) {
+         WriteColored (guess[i], colors[i]);
+         if (colors[i] == ConsoleColor.Green
+             || !keyPad.TryGetValue (guess[i], out var value)
+             || (colors[i] == ConsoleColor.Blue && value != ConsoleColor.Green))
+            keyPad[guess[i]] = colors[i];
       }
       Console.WriteLine ();
    }
-
-   void WriteColored (char ch, ConsoleColor color) {
+   public void WriteColored (char ch, ConsoleColor color) {
       Console.ResetColor ();
       Console.ForegroundColor = color;
       Console.Write (ch + " ");

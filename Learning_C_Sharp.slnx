@@ -20,5 +20,6 @@
   <Project Path="P01/P01.csproj" />
   <Project Path="L08/L08.csproj" />
   <Project Path="L09/L09.csproj" />
+  <Project Path="T14.2.Tests/T14.2.Tests.csproj" />
   <Project Path="T15/T15.csproj" />
 </Solution>

@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace L12._1;
+namespace Wordle;
 
 class Program {
    static void Main (string[] args) {
