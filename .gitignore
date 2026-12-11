@@ -12,5 +12,5 @@
 **/obj/
 *.cache
 **/launchSettings.json
-**/testEnvironments.json
 **/TestResults/
+**/testEnvironments.json
