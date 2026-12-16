@@ -8,15 +8,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="Data\dict-5.txt" />
-    <None Remove="Data\puzzle-5.txt" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <EmbeddedResource Include="Data\dict-5.txt" />
-    <EmbeddedResource Include="Data\puzzle-5.txt" />
-  </ItemGroup>
+   <ItemGroup>
+      <None Update="Data\*.txt" CopyToOutputDirectory="PreserveNewest" />
+   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="4.0.2" />
