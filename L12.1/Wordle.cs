@@ -1,6 +1,4 @@
-﻿using System;
-using System.Reflection;
-using System.Collections.Generic;
+﻿using System.Reflection;
 using System.Text;
 
 namespace Wordle;
@@ -13,7 +11,7 @@ public class WordleGame {
    // Constructor: tolerate a lowercase forced secret (typed keys are always uppercase)
    public WordleGame (string? secretWord = null) =>
       mSecret = secretWord?.ToUpper () ?? GetSecretWord ();
-
+   //mSecret = "GRAPE";
    public bool GameOver { get; private set; }
    public bool Won { get; private set; }
    public string Message { get; private set; } = "";
@@ -175,7 +173,7 @@ public class WordleGame {
    }
 
    // Writes the board and keypad as annotated text to the given file, used for testing
-   void SaveBoard (string file) {
+   public void SaveBoard (string file) {
       var lines = new List<string> ();
       string typed = TrimmedStrings (mKeys);
       for (int i = 0; i < 6; i++) {

@@ -7,10 +7,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-   <ItemGroup>
-      <None Remove="Data\dict-5.txt" />
-      <None Remove="Data\puzzle-5.txt" />
-   </ItemGroup>
+  <ItemGroup>
+     <None Remove="Data\dict-5.txt" />
+     <None Remove="Data\puzzle-5.txt" />
+  </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Data\puzzle-5.txt" />
   </ItemGroup>
