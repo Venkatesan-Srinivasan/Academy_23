@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+   <PropertyGroup>
+      <TargetFramework>net10.0</TargetFramework>
+      <RootNamespace>L14.2.Tests</RootNamespace>
+      <LangVersion>latest</LangVersion>
+      <ImplicitUsings>enable</ImplicitUsings>
+      <Nullable>enable</Nullable>
+   </PropertyGroup>
+
+   <ItemGroup>
+      <None Remove="Reference\REFERENCE-1.txt" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <Content Include="Reference\REFERENCE-1.txt">
+         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+   </ItemGroup>
+
+   <ItemGroup>
+      <None Update="Data\*.txt" CopyToOutputDirectory="PreserveNewest" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <PackageReference Include="MSTest" Version="4.0.2" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <ProjectReference Include="..\L12.1\L12.1.csproj" />
+   </ItemGroup>
+
+</Project>

@@ -12,5 +12,11 @@
 **/obj/
 *.cache
 **/launchSettings.json
+<<<<<<< HEAD
 **/TestResults/
 **/testEnvironments.json
+||||||| b965d21
+=======
+**/TestResults/
+**/testEnvironments.json
+>>>>>>> origin
