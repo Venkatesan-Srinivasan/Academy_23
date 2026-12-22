@@ -8,15 +8,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="Reference\REFERENCE-1.txt" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Reference\REFERENCE-1.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
+   <ItemGroup>
+      <EmbeddedResource Include="Reference\*.txt" />
+   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="4.0.2" />

@@ -11,8 +11,7 @@ public class WordleGame {
    #region Methods --------------------------------------------------
    // Constructor: tolerate a lowercase forced secret (typed keys are always uppercase)
    public WordleGame (string? secretWord = null) =>
-      mSecret = secretWord?.ToUpper () ?? GetSecretWord ();
-   //mSecret = "GRAPE";
+   mSecret = secretWord?.ToUpper () ?? GetSecretWord ();
    public bool GameOver { get; private set; }
    public bool Won { get; private set; }
    public string Message { get; private set; } = "";
@@ -144,8 +143,7 @@ public class WordleGame {
 
    // Makes the executable very robust, independent on hard-coded location
    string[] LoadStrings (string file) {
-      using var stream = Assembly.GetExecutingAssembly ().GetManifestResourceStream ($"Wordle.Data.{file}") ??
-         throw new FileNotFoundException ($"Embedded resource 'Wordle.Data.{file}' not found.");
+      using var stream = Assembly.GetExecutingAssembly ().GetManifestResourceStream ($"Wordle.Data.{file}");
       using var reader = new StreamReader (stream);
       return reader.ReadToEnd ().Split ('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
    }
@@ -244,3 +242,8 @@ public class WordleGame {
 }
 #endregion
 
+#region class Program -----------------------------------------------------------------------------
+class Program {
+   static void Main () => new WordleGame ().Run ();
+}
+#endregion
