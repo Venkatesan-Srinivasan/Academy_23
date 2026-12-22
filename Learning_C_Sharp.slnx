@@ -14,6 +14,7 @@
   <Project Path="L11/L11.csproj" />
   <Project Path="L12.1/L12.1.csproj" />
   <Project Path="L12/L12.csproj" />
+  <Project Path="L14.2.Tests/L14.2.Tests.csproj" />
   <Project Path="L14.1/L14.1.csproj" />
   <Project Path="L14/L14.csproj" />
   <Project Path="L15/L15.csproj" />
