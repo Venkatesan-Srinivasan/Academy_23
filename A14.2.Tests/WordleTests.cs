@@ -10,7 +10,7 @@ namespace WordleTests;
 public class WordleTests {
    [TestMethod]
    public void WinInOneTry () {
-      var wg = Play ("WATER", "REFERENCE-1", "WATER");
+      var wg = Play ("WATER", "REFERENCE-1", "WATER", "BRING");
       Assert.IsTrue (wg.Won);
       Assert.AreEqual ("You found the word in 1 tries", wg.Message);
    }
@@ -20,7 +20,9 @@ public class WordleTests {
       var wg = Play ("MOUSE", "REFERENCE-2",
                      "WATER", "BRING", "CHILD", "PLANT", "HOUSE", "MOUSE");
       Assert.IsTrue (wg.Won);
+      Assert.IsTrue (wg.GameOver);
       Assert.AreEqual ("You found the word in 6 tries", wg.Message);
+
    }
 
    [TestMethod]
@@ -41,8 +43,8 @@ public class WordleTests {
 
    [TestMethod]
    public void KeyStrokes () {
-      var wg = Play ("DAIRY", "REFERENCE-6", "ABCDE");
-
+      var wg = Play ("DAIRY", "REFERENCE-6", "<ABCDEF<<");
+      Assert.AreEqual ("ABC", wg.Input);
    }
 
    [TestMethod]
@@ -62,14 +64,15 @@ public class WordleTests {
       string expected = ExtractReference (name);
       var wg = new WordleGame (secret);
       foreach (var guess in guesses) Type (wg, guess);
-      wg.SaveBoard (actual);                                 // final board
-      File.AppendAllText (actual, "\n" + wg.Message + "\n"); // blank line, then message
+      wg.SaveBoard (actual);
+      File.AppendAllText (actual, "\n" + wg.Message + "\n");
       Assert.IsTrue (CheckTextFilesEqual (expected, actual), name);
       return wg;
    }
 
-   static void Type (WordleGame wg, string word) {
-      foreach (char ch in word.ToUpper ()) wg.UpdateGameState ((ConsoleKey)ch);
+   static void Type (WordleGame wg, string keys) {
+      foreach (char ch in keys.ToUpper ())
+         wg.UpdateGameState (ch == '<' ? ConsoleKey.Backspace : (ConsoleKey)ch);
       wg.UpdateGameState (ConsoleKey.Enter);
    }
 

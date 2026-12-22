@@ -1,4 +1,4 @@
- A  B  C  D  E
+ A  B  C  *  .
  .  .  .  .  .
  .  .  .  .  .
  .  .  .  .  .
@@ -9,4 +9,4 @@
  O  P  Q  R  S  T  U
  V  W  X  Y  Z
 
-ABCDE is not a word
+
